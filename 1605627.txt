@@ -1,0 +1,24 @@
+dbfc908 - ManuMalempati, 5 days ago : Made fixes to door connections
+2ce9579 - ManuMalempati, 5 days ago : Added a loop to initialise all the doors and connections of each room.
+bd856d1 - ManuMalempati, 5 days ago : Added a loop to initialise all the doors and connections of each room.
+d35cf7a - ManuMalempati, 5 days ago : Added a loop to initialise all the doors and connections of each room.
+7e4e356 - ManuMalempati, 5 days ago : Formatted more code delegated more functionality
+c1fbf71 - ManuMalempati, 5 days ago : Formatted some code
+9b79046 - ManuMalempati, 6 days ago : Restart Area file was not added to git, so it is added now
+a5b8dc3 - ManuMalempati, 6 days ago : Performed delegation of keyFob functionality and treasureBox functionality to their respective classes.
+b52a480 - ManuMalempati, 6 days ago : The health bar is updated to show -0.0
+1525278 - ManuMalempati, 6 days ago : Fixed text alignment and now ends game even after finishing finishing game if health reaches 0
+6f9a4f2 - ManuMalempati, 6 days ago : Fixed health bar issue and fixed player entering the rooms at the right spots.
+110abe2 - ManuMalempati, 6 days ago : Created Endroom. And made door connections dynamic, with a few bugs
+99399f2 - ManuMalempati, 6 days ago : TreasureBox is not displayed once collected anymore.
+e47e848 - ManuMalempati, 7 days ago : Removed GameObject and just kept Entity. All things in the game extend Entity
+b01e7bb - ManuMalempati, 7 days ago : Fixed score setting bug
+ea23316 - ManuMalempati, 7 days ago : Fixed the door enter and exit functionality.
+e0a5c9c - ManuMalempati, 8 days ago : Obstacle functionality does not work properly yet. Added Entity class and added Player, KeyBulletKin and TreasureBox under Entity class. Updated BattleRoomA aswell
+4e22276 - ManuMalempati, 9 days ago : Defined class for obstacles and modified Player class such that player cannot move into an obstacle
+534506a - ManuMalempati, 9 days ago : Abstracted & Encapsulated classes furthermore. Made code more modular and scalable
+91ef392 - ManuMalempati, 10 days ago : Added room switching functionality & encapsulated Door class with more methods.
+b812f2c - ManuMalempati, 10 days ago : Added playerSprite, movement and displays according to mouse position
+f03b185 - ManuMalempati, 10 days ago : Made variables private and progress made on PrepRoom
+3b51300 - ManuMalempati, 12 days ago : Setup abstract classes and initial structure of the game. Progress was made on the PrepRoom.
+cf08c83 - ManuMalempati, 12 days ago : Initial Commit
