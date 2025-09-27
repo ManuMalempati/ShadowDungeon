@@ -33,6 +33,7 @@ public class KeyBulletKin extends Combatant{
         // If player touches keyFob and keyFob hasn't been collected then unlock doors
         if(game.getPlayer().touches(this) && !this.getCollectedStatus()){
             this.setCollectedStatus();
+            game.getPlayer().setKeyCount(game.getPlayer().getKeyCount() + 1);
             room.setFullyUnlocked(true);
             room.getPrimaryDoor().openDoor();
             room.getSecondaryDoor().openDoor();

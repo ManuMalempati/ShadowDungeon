@@ -1,0 +1,43 @@
+import bagel.Image;
+import bagel.Input;
+import bagel.Keys;
+import bagel.util.Point;
+
+public class TreasureBox extends Entity {
+    private final int coins;
+    private boolean collectedStatus;
+    private final ShadowDungeon game = getGame();
+
+    public TreasureBox(Point entityPos, ShadowDungeon game, Image image, int coins){
+        super(entityPos, game, image);
+        this.coins = coins;
+        this.collectedStatus = false;
+    }
+
+    protected int getCoins() {
+        return coins;
+    }
+
+    protected boolean getCollectedStatus() {
+        return collectedStatus;
+    }
+
+    public void setCollectedStatus(boolean collectedStatus) {
+        this.collectedStatus = collectedStatus;
+    }
+
+    public void update(Input input){
+
+        if (game.getPlayer().touches(this) && input.wasPressed(Keys.valueOf("K")) && !this.getCollectedStatus()
+        && game.getPlayer().getKeyCount() > 0) {
+            this.setCollectedStatus(true);
+            game.getPlayer().setKeyCount(game.getPlayer().getKeyCount() - 1);
+            game.getPlayer().setCoins(game.getPlayer().getCoins() + this.getCoins());
+        }
+
+        if(!collectedStatus){
+            super.update();
+        }
+
+    }
+}

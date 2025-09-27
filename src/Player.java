@@ -6,10 +6,19 @@ import bagel.util.Rectangle;
 
 public class Player extends Entity{
 
-    private int score;
+    private int coins;
     private double health;
     private final double speed;
     private Point previousPlayerPos;
+    private Image playerSpriteRight;
+    private Image playerSpriteLeft;
+    private String playerType;
+    private double damageRate;
+    private int weaponLevel;
+    private int keyCount;
+
+    // We need to be able to access all game properties
+    private final ShadowDungeon game;
 
     public String getPlayerType() {
         return playerType;
@@ -27,20 +36,26 @@ public class Player extends Entity{
         }
     }
 
-    private Image playerSpriteRight;
-    private Image playerSpriteLeft;
-    private String playerType;
-    private double damageRate;
-    private int weaponLevel;
-    private int keyCount;
+    public int getWeaponLevel() {
+        return weaponLevel;
+    }
 
-    // We need to be able to access all game properties
-    private final ShadowDungeon game;
+    public void setWeaponLevel(int weaponLevel) {
+        this.weaponLevel = weaponLevel;
+    }
+
+    public int getKeyCount() {
+        return keyCount;
+    }
+
+    public void setKeyCount(int keyCount) {
+        this.keyCount = keyCount;
+    }
 
     protected Player(ShadowDungeon game) {
         super(game.getConfig().getPropCoord("player.start"), game, new Image("res/player_right.png"));
         this.game = game;
-        this.score = game.getConfig().getPropInt("initialCoins");
+        this.coins = game.getConfig().getPropInt("initialCoins");
         this.health = game.getConfig().getPropDouble("initialHealth");
         this.playerSpriteRight = new Image("res/player_right.png");
         this.playerSpriteLeft = new Image("res/player_left.png");
@@ -48,13 +63,13 @@ public class Player extends Entity{
         this.speed = game.getConfig().getPropDouble("movingSpeed");
     }
 
-    public int getScore() {
-        return score;
+    public int getCoins() {
+        return coins;
     }
 
-    public void setScore(int score) {
-        if (score >= 0) {
-            this.score = score;
+    public void setCoins(int coins) {
+        if (coins >= 0) {
+            this.coins = coins;
         }
     }
 

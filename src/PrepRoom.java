@@ -10,6 +10,7 @@ public class PrepRoom extends Room {
     private final Font promptFont;
     private final double promptXPos;
     private final double selectXPos;
+    private final Font playerStatsFont;
     private final RestartArea restartArea;
     private final GameConfig config = game.getConfig();
 
@@ -19,6 +20,7 @@ public class PrepRoom extends Room {
 
         titleFont = game.getConfig().getFont("title.fontSize");
         promptFont = game.getConfig().getFont("prompt.fontSize");
+        playerStatsFont = game.getConfig().getFont("playerStats.fontSize");
 
         restartArea = new RestartArea(game.getConfig().getPropCoord("restartarea.prep"),
                 new Image("res/restart_area.png"), game);
@@ -60,11 +62,20 @@ public class PrepRoom extends Room {
         promptFont.drawString(config.getMessageProp("selectMessage"), selectXPos,
                 config.getPropInt("selectMessage.y"));
 
+        // Points are given for stats, descriptions and end message
+        // Use playerStatsFont for all of this
         Point marineMessagePoint = config.getPropCoord("marineMessage");
-        promptFont.drawString(config.getMessageProp("marineDescription"), marineMessagePoint.x, marineMessagePoint.y);
+        playerStatsFont.drawString(config.getMessageProp("marineDescription"), marineMessagePoint.x, marineMessagePoint.y);
 
         Point robotMessagePoint = config.getPropCoord("robotMessage");
-        promptFont.drawString(config.getMessageProp("robotDescription"), robotMessagePoint.x, robotMessagePoint.y);
+        playerStatsFont.drawString(config.getMessageProp("robotDescription"), robotMessagePoint.x, robotMessagePoint.y);
+
+        // Images
+        Image robotImage = new Image("res/robot_sprite.png");
+        robotImage.draw(config.getPropCoord("Robot").x, config.getPropCoord("Robot").y);
+
+        Image marineImage = new Image("res/marine_sprite.png");
+        marineImage.draw(config.getPropCoord("Marine").x, config.getPropCoord("Marine").y);
 
         restartArea.update(input);
 
