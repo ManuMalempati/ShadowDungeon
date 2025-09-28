@@ -17,7 +17,8 @@ public class BattleRoomB extends Room {
                 new Image("res/key_bullet_kin.png"),
                 game.getConfig().getPropDouble("keyBulletKinSpeed"),
                 game.getConfig().getPropDouble("keyBulletKinHealth"),
-                game.getConfig().getPoints("keyBulletKin.B")
+                game.getConfig().getPoints("keyBulletKin.B"),
+                game.getConfig().getPropDouble("riverDamagePerFrame")
         ));
 
         super.addEntities(Arrays.asList(game.getConfig().getTreasureBoxes("treasurebox.B")));

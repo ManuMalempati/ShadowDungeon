@@ -4,10 +4,9 @@ import bagel.Keys;
 import bagel.util.Point;
 import bagel.util.Rectangle;
 
-public class Player extends Entity{
+public class Player extends Combatant{
 
     private int coins;
-    private double health;
     private final double speed;
     private Point previousPlayerPos;
     private Image playerSpriteRight;
@@ -27,12 +26,12 @@ public class Player extends Entity{
     public void setPlayerType(String playerType) {
         this.playerType = playerType;
         if(playerType.equals("marine")){
-            playerSpriteLeft =  new Image("res/marine_right.png");
-            playerSpriteRight =  new Image("res/marine_left.png");
+            playerSpriteLeft =  new Image("res/marine_left.png");
+            playerSpriteRight =  new Image("res/marine_right.png");
         }
         else if(playerType.equals("robot")){
-            playerSpriteLeft =  new Image("res/robot_right.png");
-            playerSpriteRight =  new Image("res/robot_left.png");
+            playerSpriteLeft =  new Image("res/robot_left.png");
+            playerSpriteRight =  new Image("res/robot_right.png");
         }
     }
 
@@ -53,10 +52,9 @@ public class Player extends Entity{
     }
 
     protected Player(ShadowDungeon game) {
-        super(game.getConfig().getPropCoord("player.start"), game, new Image("res/player_right.png"));
+        super(game.getConfig().getPropCoord("player.start"), game, new Image("res/player_right.png"), game.getConfig().getPropDouble("initialHealth"));
         this.game = game;
         this.coins = game.getConfig().getPropInt("initialCoins");
-        this.health = game.getConfig().getPropDouble("initialHealth");
         this.playerSpriteRight = new Image("res/player_right.png");
         this.playerSpriteLeft = new Image("res/player_left.png");
         this.playerType = "default";
@@ -73,23 +71,20 @@ public class Player extends Entity{
         }
     }
 
-    public double getHealth() {
-        return health;
-    }
-
+    @Override
     public void setHealth(double health) {
 
-        this.health = health;
+        super.setHealth(health);
 
         // If player is out of health, send to the endRoom
-        if(health <= 0){
+        if(getHealth() <= 0){
             game.getEndRoom().setJustEntered(true);
             game.getEndRoom().setFullyUnlocked(false);
             game.setCurrentRoom(game.getEndRoom(), game.getConfig().getPropCoord("player.start"));
         }
 
-        if (health >= -0.2 && health <= 100) {
-            this.health = health;
+        if (getHealth() >= -0.2 && getHealth() <= 100) {
+            super.setHealth(health);
         }
 
     }

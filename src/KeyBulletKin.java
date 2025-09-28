@@ -3,9 +3,8 @@ import bagel.util.Point;
 import bagel.util.Vector2;
 
 import java.util.ArrayList;
-import java.util.Vector;
 
-public class KeyBulletKin extends Combatant{
+public class KeyBulletKin extends Enemy{
     private boolean collectedStatus;
     private final double speed;
     private final double damageOnContact = 0.2;
@@ -13,8 +12,9 @@ public class KeyBulletKin extends Combatant{
     private final ShadowDungeon game = getGame();
     private int currentTarget = 1; // Which point to go to next
 
-    public KeyBulletKin(ShadowDungeon game, Image entitySprite, double speed, double health, ArrayList<Point> pathPoints){
-        super(pathPoints.get(0), game, entitySprite, health);
+    public KeyBulletKin(ShadowDungeon game, Image entitySprite, double speed, double health, ArrayList<Point> pathPoints,
+                        double damageOnContact){
+        super(pathPoints.get(0), game, entitySprite, health, damageOnContact);
         this.collectedStatus = false;
         this.speed = speed;
         this.pathPoints = pathPoints;

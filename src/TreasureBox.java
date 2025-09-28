@@ -30,8 +30,14 @@ public class TreasureBox extends Entity {
 
         if (game.getPlayer().touches(this) && input.wasPressed(Keys.valueOf("K")) && !this.getCollectedStatus()
         && game.getPlayer().getKeyCount() > 0) {
+
+            // Don't need to render this anymore
             this.setCollectedStatus(true);
+
+            // Use a key
             game.getPlayer().setKeyCount(game.getPlayer().getKeyCount() - 1);
+
+            // Increase coin count for player
             game.getPlayer().setCoins(game.getPlayer().getCoins() + this.getCoins());
         }
 
