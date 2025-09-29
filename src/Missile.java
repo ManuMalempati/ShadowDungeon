@@ -43,7 +43,7 @@ public class Missile extends Entity{
         }
 
         // If missile hits obstacle then destroy
-        if(currentRoom.collidesWithObstacle(getPos())){
+        if(collidesWithObstacleNotDestroyable(getPos())){
             destroy();
         }
 
@@ -61,7 +61,7 @@ public class Missile extends Entity{
         super.update();
     }
 
-    // Check if bullet in the room is colliding with any enemy in the Room
+    // Check if bullet in the room is colliding with any destroyable in the Room
     public void impactOnDestroyable(){
         for(Entity entity: getGame().getCurrentRoom().getEntities()){
             if(entity instanceof Destroyable destroyable){
@@ -78,5 +78,18 @@ public class Missile extends Entity{
 
     public void destroy(){
         getGame().getCurrentRoom().removeEntity(this);
+    }
+
+    public boolean collidesWithObstacleNotDestroyable(Point pos){
+
+        for(Entity entity: getGame().getCurrentRoom().getEntities()){
+            if(entity instanceof Obstacle obstacle && (!(obstacle instanceof Destroyable))){
+                if(obstacle.touches(this)){
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 }

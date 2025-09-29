@@ -19,7 +19,11 @@ public class Enemy extends Combatant{
         if(getGame().getPlayer().touches(this)){
             getGame().getPlayer().setHealth(getGame().getPlayer().getHealth() - damageOnContact);
         }
-        super.update();
+
+        // Only display enemies when the player is not touching door anymore the first time
+        if(!getGame().getCurrentRoom().getJustEntered()){
+            super.update();
+        }
 
     }
 }

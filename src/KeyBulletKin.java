@@ -20,10 +20,8 @@ public class KeyBulletKin extends Enemy implements Destroyable{
     public void update(Room room){
 
         // If not collected yet, we display the image
-        if(!room.getJustEntered()){
-            moveKey();
-            super.update();
-        }
+        moveKey();
+        super.update();
     }
 
     private void moveKey(){

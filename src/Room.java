@@ -151,6 +151,14 @@ public abstract class Room {
         // If the player is not near the door anymore after in a new room, make sure it shows a closedDoor.
         if(!game.getPlayer().touches(doorToBeHandled)){
             if(!getFullyUnlocked()){
+
+                // If this is a battleRoom, then now is the time to add all enemies.
+                if(this instanceof BattleRoom battleRoom){
+                    if(!battleRoom.getSpawnedEnemies()){
+                        battleRoom.spawnEnemies();
+                    }
+                }
+
                 primaryDoor.closeDoor();
                 secondaryDoor.closeDoor();
             }
@@ -203,7 +211,7 @@ public abstract class Room {
 
         // Make new BattleRoom Class later
         // Need to check if any enemies are present only in the battleRooms
-        if(this instanceof BattleRoomA || this instanceof BattleRoomB){
+        if(this instanceof BattleRoom && !justEntered){
             checkEnemies();
         }
 

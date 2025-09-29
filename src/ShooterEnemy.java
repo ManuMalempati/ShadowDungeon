@@ -28,14 +28,16 @@ public class ShooterEnemy extends Enemy implements Shootable,Destroyable{
     public void update() {
         framesSinceLastShot += 1;
 
-        if(framesSinceLastShot == shootFrequency){
-            // Shoot at player
-            shoot(getDamageOnContact(), shootFrequency, getGame().getPlayer().getPos());
-            framesSinceLastShot = 0;
-        }
+        // Dont start shooting until player is not touching door anymore
         if(!getGame().getCurrentRoom().getJustEntered()){
-            super.update();
+            if(framesSinceLastShot == shootFrequency){
+                // Shoot at player
+                shoot(getDamageOnContact(), shootFrequency, getGame().getPlayer().getPos());
+                framesSinceLastShot = 0;
+            }
         }
+
+        super.update();
     }
 
     @Override

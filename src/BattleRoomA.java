@@ -4,7 +4,7 @@ import bagel.util.Point;
 
 import java.util.Arrays;
 
-public class BattleRoomA extends Room {
+public class BattleRoomA extends BattleRoom {
 
     public BattleRoomA(ShadowDungeon game, String label) {
 
@@ -14,35 +14,17 @@ public class BattleRoomA extends Room {
         super.addEntities(Arrays.asList(game.getConfig().getObstacleList("wall.A", "res/wall.png")));
         super.addEntities(Arrays.asList(game.getConfig().getRiverList("river.A")));
 
-        // Initialise keyFob and treasureBox
-        super.addEntity(new KeyBulletKin(game, new Image("res/key_bullet_kin.png"),
-                game.getConfig().getPropDouble("keyBulletKinSpeed"),
-                game.getConfig().getPropDouble("keyBulletKinHealth"),
-                game.getConfig().getPoints("keyBulletKin.A")
-                ));
-
+        // Initialise treasureBox
         super.addEntities(Arrays.asList(game.getConfig().getTreasureBoxes("treasurebox.A")));
 
-        // Add some ashenBulletKin enemies
-        for(Point point: game.getConfig().getPoints("ashenBulletKin.A")){
-            super.addEntity(new ShooterEnemy(
-                            point,
-                            game,
-                            new Image("./res/ashen_bullet_kin.png"),
-                            game.getConfig().getPropDouble("ashenBulletKinHealth"),
-                            game.getConfig().getPropDouble("ashenBulletKinShootFrequency"),
-                            game.getConfig().getPropInt("ashenBulletKinCoin")));
+        // Get all tables
+        for(Point point: game.getConfig().getPoints("table.A")){
+            super.addEntity(new Table(point, game));
         }
 
-        // Add some bulletKin enemies
-        for(Point point: game.getConfig().getPoints("bulletKin.A")){
-            super.addEntity(new ShooterEnemy(
-                    point,
-                    game,
-                    new Image("./res/bullet_kin.png"),
-                    game.getConfig().getPropDouble("bulletKinHealth"),
-                    game.getConfig().getPropDouble("bulletKinShootFrequency"),
-                    game.getConfig().getPropInt("bulletKinCoin")));
+        // Get all baskets
+        for(Point point: game.getConfig().getPoints("basket.A")){
+            super.addEntity(new Basket(point, game, game.getConfig().getPropInt("basketCoin")));
         }
 
     }
@@ -66,5 +48,39 @@ public class BattleRoomA extends Room {
 
         super.update(input);
 
+    }
+
+    public void spawnEnemies(){
+
+        // Ad KeyBulletKin
+        super.addEntity(new KeyBulletKin(game, new Image("res/key_bullet_kin.png"),
+                game.getConfig().getPropDouble("keyBulletKinSpeed"),
+                game.getConfig().getPropDouble("keyBulletKinHealth"),
+                game.getConfig().getPoints("keyBulletKin.A")
+        ));
+
+        // Add some ashenBulletKin enemies
+        for(Point point: game.getConfig().getPoints("ashenBulletKin.A")){
+            super.addEntity(new ShooterEnemy(
+                    point,
+                    game,
+                    new Image("./res/ashen_bullet_kin.png"),
+                    game.getConfig().getPropDouble("ashenBulletKinHealth"),
+                    game.getConfig().getPropDouble("ashenBulletKinShootFrequency"),
+                    game.getConfig().getPropInt("ashenBulletKinCoin")));
+        }
+
+        // Add some bulletKin enemies
+        for(Point point: game.getConfig().getPoints("bulletKin.A")){
+            super.addEntity(new ShooterEnemy(
+                    point,
+                    game,
+                    new Image("./res/bullet_kin.png"),
+                    game.getConfig().getPropDouble("bulletKinHealth"),
+                    game.getConfig().getPropDouble("bulletKinShootFrequency"),
+                    game.getConfig().getPropInt("bulletKinCoin")));
+        }
+
+        super.setSpawnedEnemies(true);
     }
 }
