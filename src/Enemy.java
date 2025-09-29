@@ -4,9 +4,9 @@ import bagel.util.Point;
 public class Enemy extends Combatant{
     private final double damageOnContact;
 
-    public Enemy(Point entityPos, ShadowDungeon game, Image entitySprite, double damageOnContact, double health){
+    public Enemy(Point entityPos, ShadowDungeon game, Image entitySprite, double health){
         super(entityPos, game, entitySprite, health);
-        this.damageOnContact = damageOnContact;
+        this.damageOnContact = game.getConfig().getPropDouble("riverDamagePerFrame");
     }
 
     public double getDamageOnContact() {

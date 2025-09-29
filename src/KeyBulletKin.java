@@ -11,9 +11,8 @@ public class KeyBulletKin extends Enemy implements Destroyable{
     private final ShadowDungeon game = getGame();
     private int currentTarget = 1; // Which point to go to next
 
-    public KeyBulletKin(ShadowDungeon game, Image entitySprite, double speed, double health, ArrayList<Point> pathPoints,
-                        double damageOnContact){
-        super(pathPoints.get(0), game, entitySprite, health, damageOnContact);
+    public KeyBulletKin(ShadowDungeon game, Image entitySprite, double speed, double health, ArrayList<Point> pathPoints){
+        super(pathPoints.get(0), game, entitySprite, health);
         this.speed = speed;
         this.pathPoints = pathPoints;
     }
@@ -52,5 +51,8 @@ public class KeyBulletKin extends Enemy implements Destroyable{
     @Override
     public void uponHit(double damageRate) {
         setHealth(getHealth() - damageRate);
+        if(getHealth() <= 0){
+            getGame().getCurrentRoom().addEntity(new Key(getPos(), getGame()));
+        }
     }
 }
