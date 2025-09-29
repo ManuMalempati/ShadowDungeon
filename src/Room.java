@@ -216,15 +216,23 @@ public abstract class Room {
         }
 
         for (Entity entity : entities) {
-            if (entity instanceof TreasureBox) {
-                ((TreasureBox) entity).update(input);
-            } else if (entity instanceof KeyBulletKin) {
-                ((KeyBulletKin) entity).update(this);
-            } else if (entity instanceof RestartArea){
-                ((RestartArea) entity).update(input);
+            // If game is paused, just display the images. No movement/updates
+            if(game.gameIsPaused()){
+                entity.getImage().draw(entity.getPos().x,  entity.getPos().y);
             }
-            else {
-                entity.update();
+
+            // If game is not paused, update all entities as usual
+            else{
+                if (entity instanceof TreasureBox) {
+                    ((TreasureBox) entity).update(input);
+                } else if (entity instanceof KeyBulletKin) {
+                    ((KeyBulletKin) entity).update(this);
+                } else if (entity instanceof RestartArea){
+                    ((RestartArea) entity).update(input);
+                }
+                else {
+                    entity.update();
+                }
             }
         }
 

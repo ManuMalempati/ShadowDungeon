@@ -17,6 +17,12 @@ public class ShadowDungeon extends AbstractGame {
     private Player player;
     private final Font playerStatsFont;
     private List<Room> Rooms;
+    private Store store;
+    private boolean storeIsOpen;
+
+    public boolean gameIsPaused() {
+        return storeIsOpen;
+    }
 
     public List<Room> getRooms() {
         return Rooms;
@@ -82,6 +88,9 @@ public class ShadowDungeon extends AbstractGame {
 
         // Update state of current room
         this.currentRoom = prepRoom;
+
+        this.store = new Store(config.getPropCoord("store"), this, new Image("res/store.png"));
+        this.storeIsOpen = false;
     }
 
     public ShadowDungeon(Properties gameProps, Properties messageProps) {
@@ -126,6 +135,8 @@ public class ShadowDungeon extends AbstractGame {
         // Update state of current room
         this.currentRoom = prepRoom;
 
+        // Setup store
+        this.store = new Store(config.getPropCoord("store"), this, new Image("res/store.png"));
     }
 
 
@@ -151,7 +162,12 @@ public class ShadowDungeon extends AbstractGame {
 
         // Layer 3
         // Draw player sprite
-        player.update(input);
+        if(gameIsPaused()){
+            player.getImage().draw(player.getPos().x, player.getPos().y);
+        }
+        else{
+            player.update(input);
+        }
 
         // Layer 4
         // Player stats always displayed
@@ -159,6 +175,19 @@ public class ShadowDungeon extends AbstractGame {
         playerStatsFont.drawString(config.getMessageProp("healthDisplay") + " " + String.format("%.1f", getPlayer().getHealth()), config.getPropCoord("healthStat").x, config.getPropCoord("healthStat").y);
         playerStatsFont.drawString(config.getMessageProp("weaponDisplay") + " " + this.player.getWeaponLevel(), config.getPropCoord("weaponStat").x, config.getPropCoord("weaponStat").y);
         playerStatsFont.drawString(config.getMessageProp("keyDisplay") + " " + this.player.getKeyCount(), config.getPropCoord("keyStat").x, config.getPropCoord("keyStat").y);
+
+        // Layer 5
+        // Store displayed only when SpaceBar is pressed
+        if(storeIsOpen && input.wasPressed(Keys.valueOf("SPACE"))){
+            storeIsOpen = false;
+        } else if (!storeIsOpen && input.wasPressed(Keys.valueOf("SPACE"))) {
+            store.setJustEntered(true);
+            storeIsOpen = true;
+        }
+
+        if(storeIsOpen){
+            store.update(input);
+        }
     }
 
 
