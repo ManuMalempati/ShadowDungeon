@@ -84,6 +84,9 @@ public class Missile extends Entity{
 
         for(Entity entity: getGame().getCurrentRoom().getEntities()){
             if(entity instanceof Obstacle obstacle && (!(obstacle instanceof Destroyable))){
+                if(obstacle instanceof Door door && door.getImageShownOpen()){
+                    continue;
+                }
                 if(obstacle.touches(this)){
                     return true;
                 }
