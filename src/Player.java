@@ -15,6 +15,8 @@ public class Player extends Combatant implements Shootable{
     private String playerType;
     private int weaponLevel;
     private int keyCount;
+    private int framesSinceLastShot;
+    private int firingRate;
 
     // We need to be able to access all game properties
     private final ShadowDungeon game;
@@ -70,6 +72,7 @@ public class Player extends Combatant implements Shootable{
         this.playerSpriteLeft = new Image("res/player_left.png");
         this.playerType = "default";
         this.speed = game.getConfig().getPropDouble("movingSpeed");
+        this.firingRate = game.getConfig().getPropInt("bulletFreq");
     }
 
     public int getCoins() {
@@ -132,11 +135,16 @@ public class Player extends Combatant implements Shootable{
 
     @Override
     public void shoot(double damageRate, double speed, Point target) {
-        Missile bullet = new Missile(getPos(), getGame(), speed, damageRate, "bullet", new Image("./res/bullet.png"), target);
-        getGame().getCurrentRoom().addEntity(bullet);
+        if(framesSinceLastShot >= firingRate){
+            framesSinceLastShot = 0;
+            Missile bullet = new Missile(getPos(), getGame(), speed, damageRate, "bullet", new Image("./res/bullet.png"), target);
+            getGame().getCurrentRoom().addEntity(bullet);
+        }
     }
 
     public void update(Input input) {
+
+        framesSinceLastShot = framesSinceLastShot + 1;
 
         // Update position on input and set boundaries
         if (input.isDown(Keys.A) && checkCollision(getPos().x - speed, getPos().y)) {
@@ -154,8 +162,8 @@ public class Player extends Combatant implements Shootable{
             setPlayerPos(new Point(getPos().x, getPos().y + speed));
         }
 
-        if(input.wasReleased(MouseButtons.LEFT) || input.wasReleased(MouseButtons.RIGHT) || input.wasReleased(MouseButtons.MIDDLE)){
-            shoot(getDamageRate(), speed, input.getMousePosition());
+        if(input.wasPressed(MouseButtons.LEFT) || input.wasPressed(MouseButtons.RIGHT) || input.wasPressed(MouseButtons.MIDDLE)){
+            shoot(getDamageRate(), getGame().getConfig().getPropDouble("bulletSpeed"), input.getMousePosition());
         }
 
         // Update Sprite's location and redraw based on mouse position

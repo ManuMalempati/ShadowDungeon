@@ -1,5 +1,6 @@
 import bagel.Image;
 import bagel.util.Point;
+import bagel.util.Rectangle;
 import bagel.util.Vector2;
 
 public class Missile extends Entity{
@@ -46,6 +47,15 @@ public class Missile extends Entity{
             destroy();
         }
 
+        // If missile hits boundary then destroy
+        // 1. Check if player is going outside the window range
+        Rectangle missileBox = this.getImage().getBoundingBoxAt(getPos());
+        if(missileBox.left() < 0 || missileBox.top() < 0 || missileBox.right() > getGame().getConfig()
+                .getPropInt("window.width") || missileBox.bottom() > getGame().getConfig()
+                .getPropInt("window.height")){
+            destroy();
+        }
+
         // Keep moving the missile as long as it is not touching anything
         move();
         super.update();
@@ -67,7 +77,6 @@ public class Missile extends Entity{
 
 
     public void destroy(){
-        //this.setActive(false);
         getGame().getCurrentRoom().removeEntity(this);
     }
 }
