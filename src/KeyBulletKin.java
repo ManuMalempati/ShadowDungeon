@@ -4,8 +4,7 @@ import bagel.util.Vector2;
 
 import java.util.ArrayList;
 
-public class KeyBulletKin extends Enemy{
-    private boolean collectedStatus;
+public class KeyBulletKin extends Enemy implements Destroyable{
     private final double speed;
     private final double damageOnContact = 0.2;
     private final ArrayList<Point> pathPoints;
@@ -15,32 +14,14 @@ public class KeyBulletKin extends Enemy{
     public KeyBulletKin(ShadowDungeon game, Image entitySprite, double speed, double health, ArrayList<Point> pathPoints,
                         double damageOnContact){
         super(pathPoints.get(0), game, entitySprite, health, damageOnContact);
-        this.collectedStatus = false;
         this.speed = speed;
         this.pathPoints = pathPoints;
     }
 
-    protected boolean getCollectedStatus(){
-        return this.collectedStatus;
-    }
-
-    protected void setCollectedStatus(){
-        this.collectedStatus = true;
-    }
-
     public void update(Room room){
 
-        // If player touches keyFob and keyFob hasn't been collected then unlock doors
-        if(game.getPlayer().touches(this) && !this.getCollectedStatus()){
-            this.setCollectedStatus();
-            game.getPlayer().setKeyCount(game.getPlayer().getKeyCount() + 1);
-            room.setFullyUnlocked(true);
-            room.getPrimaryDoor().openDoor();
-            room.getSecondaryDoor().openDoor();
-        }
-
         // If not collected yet, we display the image
-        if(!collectedStatus && !room.getJustEntered()){
+        if(!room.getJustEntered()){
             moveKey();
             super.update();
         }
@@ -66,5 +47,10 @@ public class KeyBulletKin extends Enemy{
 
         // Set new position after adding
         setPos(start.asPoint());
+    }
+
+    @Override
+    public void uponHit(double damageRate) {
+        setHealth(getHealth() - damageRate);
     }
 }

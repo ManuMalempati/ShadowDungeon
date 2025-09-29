@@ -6,14 +6,11 @@ public class Entity {
     private Point entityPos;
     private final ShadowDungeon game;
     private Image image;
-    private boolean isActive;
 
     public Entity(Point entityPos, ShadowDungeon game, Image entitySprite){
-
         this.entityPos = entityPos;
         this.game = game;
         this.image = entitySprite;
-
     }
 
     public Point getPos(){
@@ -37,9 +34,9 @@ public class Entity {
     }
 
     // Check if image is in contact with another entity
-    public boolean touches(Entity entity){
+    public <T extends Entity> boolean touches(T entity){
 
-        Rectangle entityBox = entity.getImage().getBoundingBoxAt(entity.getPos());
+        Rectangle entityBox = ((Entity) entity).getImage().getBoundingBoxAt(((Entity) entity).getPos());
         Rectangle thisEntityBox = this.getImage().getBoundingBoxAt(this.getPos());
 
         return entityBox.intersects(thisEntityBox);
@@ -49,11 +46,4 @@ public class Entity {
         image.draw(this.entityPos.x, this.entityPos.y);
     }
 
-    public boolean isActive() {
-        return isActive;
-    }
-
-    public void setActive(boolean active) {
-        isActive = active;
-    }
 }

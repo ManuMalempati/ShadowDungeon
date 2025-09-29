@@ -1,10 +1,11 @@
 import bagel.Image;
 import bagel.Input;
 import bagel.Keys;
+import bagel.MouseButtons;
 import bagel.util.Point;
 import bagel.util.Rectangle;
 
-public class Player extends Combatant{
+public class Player extends Combatant implements Shootable{
 
     private int coins;
     private final double speed;
@@ -12,7 +13,6 @@ public class Player extends Combatant{
     private Image playerSpriteRight;
     private Image playerSpriteLeft;
     private String playerType;
-    private double damageRate;
     private int weaponLevel;
     private int keyCount;
 
@@ -21,6 +21,17 @@ public class Player extends Combatant{
 
     public String getPlayerType() {
         return playerType;
+    }
+
+    public double getDamageRate() {
+        if(weaponLevel == 0){
+            return game.getConfig().getPropDouble("weaponStandardDamage");
+        } else if (weaponLevel == 1) {
+            return game.getConfig().getPropDouble("weaponAdvanceDamage");
+        } else if (weaponLevel == 2) {
+            return game.getConfig().getPropDouble("weaponEliteDamage");
+        }
+        return game.getConfig().getPropDouble("weaponStandardDamage");
     }
 
     public void setPlayerType(String playerType) {
@@ -71,6 +82,7 @@ public class Player extends Combatant{
         }
     }
 
+    // Player technically doesn't die when health reaches 0. So we override setHealth function
     @Override
     public void setHealth(double health) {
 
@@ -118,6 +130,12 @@ public class Player extends Combatant{
         return !game.getCurrentRoom().collidesWithObstacle(point);
     }
 
+    @Override
+    public void shoot(double damageRate, double speed, Point target) {
+        Missile bullet = new Missile(getPos(), getGame(), speed, damageRate, "bullet", new Image("./res/bullet.png"), target);
+        getGame().getCurrentRoom().addEntity(bullet);
+    }
+
     public void update(Input input) {
 
         // Update position on input and set boundaries
@@ -134,6 +152,10 @@ public class Player extends Combatant{
         }
         if (input.isDown(Keys.S) && checkCollision(getPos().x, getPos().y + speed)) {
             setPlayerPos(new Point(getPos().x, getPos().y + speed));
+        }
+
+        if(input.wasReleased(MouseButtons.LEFT) || input.wasReleased(MouseButtons.RIGHT) || input.wasReleased(MouseButtons.MIDDLE)){
+            shoot(getDamageRate(), speed, input.getMousePosition());
         }
 
         // Update Sprite's location and redraw based on mouse position

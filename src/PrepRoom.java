@@ -24,6 +24,7 @@ public class PrepRoom extends Room {
 
         restartArea = new RestartArea(game.getConfig().getPropCoord("restartarea.prep"),
                 new Image("res/restart_area.png"), game);
+        super.addEntity(restartArea);
 
         double windowWidth = game.getConfig().getPropInt("window.width");
         titleXPos = (windowWidth/2) - titleFont.getWidth(game.getConfig().getMessageProp("title"))/2;
@@ -40,7 +41,7 @@ public class PrepRoom extends Room {
         setSecondaryDoor(door);
         setPrimaryDoor(door);
 
-        // Add all obstacles to a list.
+        // Add all entities to the entityList
         addEntity(getPrimaryDoor());
 
     }
@@ -77,7 +78,8 @@ public class PrepRoom extends Room {
         Image marineImage = new Image("res/marine_sprite.png");
         marineImage.draw(config.getPropCoord("Marine").x, config.getPropCoord("Marine").y);
 
-        restartArea.update(input);
+        // Update all entities in the room.
+        super.update(input);
 
         // Unlock door if r or m is pressed and set corresponding character
         if(input.wasPressed(Keys.valueOf("R"))){

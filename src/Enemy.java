@@ -12,4 +12,14 @@ public class Enemy extends Combatant{
     public double getDamageOnContact() {
         return damageOnContact;
     }
+
+    public void update(){
+
+        // If playerSprite touches the enemy, then we reduce health.
+        if(getGame().getPlayer().touches(this)){
+            getGame().getPlayer().setHealth(getGame().getPlayer().getHealth() - damageOnContact);
+        }
+        super.update();
+
+    }
 }

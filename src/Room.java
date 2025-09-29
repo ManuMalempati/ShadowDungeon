@@ -13,6 +13,9 @@ public abstract class Room {
     private final String label;
     private boolean lastEnteredDoorIsPrimary;
     private List<Entity> entities;
+    private List<Entity> toAdd =  new ArrayList<>();
+    private List<Entity> toRemove = new ArrayList<>();
+
 
     public List<Entity> getEntities() {
         return entities;
@@ -20,11 +23,19 @@ public abstract class Room {
 
     // Accept entities only or subclasses
     public void addEntities(List<? extends Entity> entities) {
-        this.entities.addAll(entities);
+        toAdd.addAll(entities);
     }
 
     public void addEntity(Entity entity) {
-        this.entities.add(entity);
+        toAdd.add(entity);
+    }
+
+    public  void removeEntity(Entity entity) {
+        toRemove.add(entity);
+    }
+
+    public void removeAllEntities(List<? extends Entity> entities) {
+        toRemove.addAll(entities);
     }
 
     public boolean getLastEnteredDoorIsPrimary() {
@@ -177,15 +188,53 @@ public abstract class Room {
     public abstract void setDoors();
 
     // Each Room must display different content
-    public void update(Input input){
-        for (Entity entity: entities){
-            if(entity instanceof TreasureBox){
+    public void update(Input input) {
+
+        // We mark things that need to be added/deleted and removed and make changes to the list before loop starts
+        // This is to avoid changes to the entities list whilst iterating through it.
+        if (!toAdd.isEmpty()) {
+            entities.addAll(toAdd);
+            toAdd.clear();
+        }
+        if (!toRemove.isEmpty()) {
+            entities.removeAll(toRemove);
+            toRemove.clear();
+        }
+
+        // Make new BattleRoom Class later
+        // Need to check if any enemies are present only in the battleRooms
+        if(this instanceof BattleRoomA || this instanceof BattleRoomB){
+            checkEnemies();
+        }
+
+        for (Entity entity : entities) {
+            if (entity instanceof TreasureBox) {
                 ((TreasureBox) entity).update(input);
             } else if (entity instanceof KeyBulletKin) {
                 ((KeyBulletKin) entity).update(this);
-            } else{
+            } else if (entity instanceof RestartArea){
+                ((RestartArea) entity).update(input);
+            }
+            else {
                 entity.update();
             }
+        }
+
+    }
+
+    public void checkEnemies(){
+        // If no enemies left, then unlock doors.
+        boolean enemyPresent = false;
+        for (Entity entity : entities) {
+            if (entity instanceof Enemy) {
+                enemyPresent = true;
+                break;
+            }
+        }
+        if (!enemyPresent) {
+            setFullyUnlocked(true);
+            getPrimaryDoor().openDoor();
+            getSecondaryDoor().openDoor();
         }
     }
 }

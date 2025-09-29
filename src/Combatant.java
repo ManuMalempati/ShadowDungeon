@@ -10,7 +10,17 @@ public abstract class Combatant extends Entity{
     }
 
     public void setHealth(double health){
+
         this.health = health;
+
+        // If combatant is out of health, no need to render anymore
+        if(getHealth() <= 0){
+            // If this is a KeyBulletKin, drop key before dying
+            if(this instanceof KeyBulletKin){
+                getGame().getCurrentRoom().addEntity(new Key(getPos(), getGame()));
+            }
+            getGame().getCurrentRoom().removeEntity(this);
+        }
     }
 
     public double getHealth(){
