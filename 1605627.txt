@@ -1,24 +1,47 @@
-dbfc908 - ManuMalempati, 5 days ago : Made fixes to door connections
-2ce9579 - ManuMalempati, 5 days ago : Added a loop to initialise all the doors and connections of each room.
-bd856d1 - ManuMalempati, 5 days ago : Added a loop to initialise all the doors and connections of each room.
-d35cf7a - ManuMalempati, 5 days ago : Added a loop to initialise all the doors and connections of each room.
-7e4e356 - ManuMalempati, 5 days ago : Formatted more code delegated more functionality
-c1fbf71 - ManuMalempati, 5 days ago : Formatted some code
-9b79046 - ManuMalempati, 6 days ago : Restart Area file was not added to git, so it is added now
-a5b8dc3 - ManuMalempati, 6 days ago : Performed delegation of keyFob functionality and treasureBox functionality to their respective classes.
-b52a480 - ManuMalempati, 6 days ago : The health bar is updated to show -0.0
-1525278 - ManuMalempati, 6 days ago : Fixed text alignment and now ends game even after finishing finishing game if health reaches 0
-6f9a4f2 - ManuMalempati, 6 days ago : Fixed health bar issue and fixed player entering the rooms at the right spots.
-110abe2 - ManuMalempati, 6 days ago : Created Endroom. And made door connections dynamic, with a few bugs
-99399f2 - ManuMalempati, 6 days ago : TreasureBox is not displayed once collected anymore.
-e47e848 - ManuMalempati, 7 days ago : Removed GameObject and just kept Entity. All things in the game extend Entity
-b01e7bb - ManuMalempati, 7 days ago : Fixed coins setting bug
-ea23316 - ManuMalempati, 7 days ago : Fixed the door enter and exit functionality.
-e0a5c9c - ManuMalempati, 8 days ago : Obstacle functionality does not work properly yet. Added Entity class and added Player, KeyBulletKin and TreasureBox under Entity class. Updated BattleRoomA aswell
-4e22276 - ManuMalempati, 9 days ago : Defined class for obstacles and modified Player class such that player cannot move into an obstacle
-534506a - ManuMalempati, 9 days ago : Abstracted & Encapsulated classes furthermore. Made code more modular and scalable
-91ef392 - ManuMalempati, 10 days ago : Added room switching functionality & encapsulated Door class with more methods.
-b812f2c - ManuMalempati, 10 days ago : Added playerSprite, movement and displays according to mouse position
-f03b185 - ManuMalempati, 10 days ago : Made variables private and progress made on PrepRoom
-3b51300 - ManuMalempati, 12 days ago : Setup abstract classes and initial structure of the game. Progress was made on the PrepRoom.
-cf08c83 - ManuMalempati, 12 days ago : Initial Commit
+2ff10f7 - ManuMalempati, 4 hours ago : Fixed fireball interaction with door as obstacle
+135c2cf - ManuMalempati, 5 hours ago : Finished Store Functionality
+3af3190 - ManuMalempati, 7 hours ago : Fixed room entry bugs. Added baskets and tables. Fixed baskets and tables not being hit by missiles because they are obstacles
+fc571d1 - ManuMalempati, 9 hours ago : Added all enemies and shooting functionality for enemies. Updated the unique functionality for marine and robot
+bdbabc1 - ManuMalempati, 10 hours ago : Player can only shoot every 30 frames now
+087241c - ManuMalempati, 11 hours ago : Finished key drop upon killing of KeyBulletKin. Doors only unlock when all enemies destroyed in BattleRooms
+830a930 - ManuMalempati, 35 hours ago : Created Enemy & Combatant classes
+a36df50 - ManuMalempati, 2 days ago : Finished PrepRoom. And TreasureBoxes can only be opened with keys now.
+d0c52cf - ManuMalempati, 2 days ago : Made changes to prepRoom and added character switching functionality
+fa45f53 - ManuMalempati, 2 days ago : Completed Key Moving Functionality
+c2936fc - ManuMalempati, 2 days ago : Start 2A
+94e0878 - ManuMalempati, 2 days ago : added comments
+ca358c9 - ManuMalempati, 2 days ago : Made code more clean
+ffd14d0 - ManuMalempati, 2 days ago : Made code more clean
+7722f36 - ManuMalempati, 7 days ago : Fresh Start for 2A
+57ea0ce - ManuMalempati, 7 days ago : Revert "Made code more neat and performed delegation."
+0600b34 - ManuMalempati, 7 days ago : Revert "Abstracted functionality in Rooms"
+6da9f66 - ManuMalempati, 7 days ago : Revert "Made code more neat and performed delegation."
+0771c74 - ManuMalempati, 7 days ago : Revert "Added more comments"
+fc18e34 - ManuMalempati, 11 days ago : Added more comments
+3f1f0ca - ManuMalempati, 11 days ago : Made code more neat and performed delegation.
+13566c4 - ManuMalempati, 11 days ago : Abstracted functionality in Rooms
+de49f16 - ManuMalempati, 12 days ago : Fixed displayig keyFob only when player enters room
+dbfc908 - ManuMalempati, 3 weeks ago : Made fixes to door connections
+2ce9579 - ManuMalempati, 3 weeks ago : Added a loop to initialise all the doors and connections of each room.
+bd856d1 - ManuMalempati, 3 weeks ago : Added a loop to initialise all the doors and connections of each room.
+d35cf7a - ManuMalempati, 3 weeks ago : Added a loop to initialise all the doors and connections of each room.
+7e4e356 - ManuMalempati, 3 weeks ago : Formatted more code delegated more functionality
+c1fbf71 - ManuMalempati, 4 weeks ago : Formatted some code
+9b79046 - ManuMalempati, 4 weeks ago : Restart Area file was not added to git, so it is added now
+a5b8dc3 - ManuMalempati, 4 weeks ago : Performed delegation of keyFob functionality and treasureBox functionality to their respective classes.
+b52a480 - ManuMalempati, 4 weeks ago : The health bar is updated to show -0.0
+1525278 - ManuMalempati, 4 weeks ago : Fixed text alignment and now ends game even after finishing finishing game if health reaches 0
+6f9a4f2 - ManuMalempati, 4 weeks ago : Fixed health bar issue and fixed player entering the rooms at the right spots.
+110abe2 - ManuMalempati, 4 weeks ago : Created Endroom. And made door connections dynamic, with a few bugs
+99399f2 - ManuMalempati, 4 weeks ago : TreasureBox is not displayed once collected anymore.
+e47e848 - ManuMalempati, 4 weeks ago : Removed GameObject and just kept Entity. All things in the game extend Entity
+b01e7bb - ManuMalempati, 4 weeks ago : Fixed score setting bug
+ea23316 - ManuMalempati, 4 weeks ago : Fixed the door enter and exit functionality.
+e0a5c9c - ManuMalempati, 4 weeks ago : Obstacle functionality does not work properly yet. Added Entity class and added Player, KeyFob and TreasureBox under Entity class. Updated BattleRoomA aswell
+4e22276 - ManuMalempati, 4 weeks ago : Defined class for obstacles and modified Player class such that player cannot move into an obstacle
+534506a - ManuMalempati, 4 weeks ago : Abstracted & Encapsulated classes furthermore. Made code more modular and scalable
+91ef392 - ManuMalempati, 4 weeks ago : Added room switching functionality & encapsulated Door class with more methods.
+b812f2c - ManuMalempati, 4 weeks ago : Added playerSprite, movement and displays according to mouse position
+f03b185 - ManuMalempati, 4 weeks ago : Made variables private and progress made on PrepRoom
+3b51300 - ManuMalempati, 4 weeks ago : Setup abstract classes and initial structure of the game. Progress was made on the PrepRoom.
+cf08c83 - ManuMalempati, 4 weeks ago : Initial Commit

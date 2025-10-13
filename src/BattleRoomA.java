@@ -4,8 +4,14 @@ import bagel.util.Point;
 
 import java.util.Arrays;
 
+/** BattleRoomA is a type of BattleRoom that has its own enemies, entities and doors
+ */
 public class BattleRoomA extends BattleRoom {
 
+    /**
+     * @param game a copy of game object
+     * @param label identifier for type of BattleRoom
+     */
     public BattleRoomA(ShadowDungeon game, String label) {
 
         super(game, label);
@@ -29,18 +35,21 @@ public class BattleRoomA extends BattleRoom {
 
     }
 
-    // Set a function to be called, door can be initialised only after battleRoomA has been initialised.
+    /** A function to set the 2 doors which can be called to initialise them only after battleRoomA has been initialised.
+     */
     public void setDoors(){
 
         setPrimaryDoor(new Door(game.getConfig().getPropCoord("primarydoor.A"), game, game.getConfig().getPropConnectedRoom("primarydoor.A"), true));
         setSecondaryDoor( new Door(game.getConfig().getPropCoord("secondarydoor.A"), game, game.getConfig().getPropConnectedRoom("secondarydoor.A"), false));
 
-        // Adding 2 since there are 2 doors
         addEntity(getPrimaryDoor());
         addEntity(getSecondaryDoor());
 
     }
 
+    /** This function updates & renders the doors and entities in the room
+     * @param input input object to track the input of the user
+     */
     @Override
     public void update(Input input) {
 
@@ -50,6 +59,8 @@ public class BattleRoomA extends BattleRoom {
 
     }
 
+    /** A function to spawn all the enemies in room, as specified in app.properties
+     */
     public void spawnEnemies(){
 
         // Ad KeyBulletKin

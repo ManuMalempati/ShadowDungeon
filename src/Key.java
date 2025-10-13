@@ -1,8 +1,5 @@
 import bagel.Image;
 import bagel.util.Point;
-import bagel.util.Vector2;
-
-import java.util.ArrayList;
 
 public class Key extends Entity {
     private boolean collectedStatus;

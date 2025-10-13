@@ -1,17 +1,22 @@
 import bagel.Font;
 import bagel.Image;
 import bagel.util.Point;
-
 import java.util.ArrayList;
 import java.util.Objects;
 import java.util.Properties;
 
-// helper config class to retrieve properties
+/** This class contains helper methods that are used to retrieve properties easily
+ */
 public class GameConfig {
     private final Properties GAME_PROPS;
     private final Properties MESSAGE_PROPS;
     private final ShadowDungeon game;
 
+    /**
+     * @param gameProps game properties
+     * @param messageProps message properties
+     * @param game copy of game
+     */
     public GameConfig(Properties gameProps, Properties messageProps, ShadowDungeon game) {
 
         this.GAME_PROPS = gameProps;
@@ -20,29 +25,43 @@ public class GameConfig {
 
     }
 
-    // helper functions to retrieve properties
-
-    // Returns an integer given a property name
+    /** This function is used return an integer given a property name
+     * @param propName name of property
+     * @return int the integer associated with the propName in game props
+     */
     public int getPropInt(String propName) {
         return Integer.parseInt(GAME_PROPS.getProperty(propName));
     }
 
-    // Returns a double given a property name
+    /** This function is used return a double given a property name
+     * @param propName name of property
+     * @return double the double associated with the propName in game props
+     */
     public double getPropDouble(String propName) {
         return Double.parseDouble(GAME_PROPS.getProperty(propName));
     }
 
-    // Returns a string given a property name
+    /** This function is used return a string given a property name
+     * @param propName name of property
+     * @return string the string associated with the propName in game props
+     */
     public String getPropString(String propName) {
         return GAME_PROPS.getProperty(propName);
     }
 
+    /** This function is used to retrieve a point object (converted from a string) given a property name
+     * @param propName name of property
+     * @return Point returns the Point object associated with the property name
+     */
     // Returns a point given a property name
     public Point getPropCoord(String propName){
         return getCoord(GAME_PROPS.getProperty(propName));
     }
 
-    // Given a coordinate string, this returns a point
+    /** This function is used to convert a string to a Point object
+     * @param coordString string to be converted
+     * @return Point returns point that is converted from string
+     */
     public Point getCoord(String coordString){
 
         String[] parts = coordString.split(",");
@@ -50,7 +69,10 @@ public class GameConfig {
         return new Point(Integer.parseInt(parts[0]), Integer.parseInt(parts[1]));
     }
 
-    // Return which room the player has to start at after entering this door
+    /** Function used to retrieve which room the player has to start at after entering a door associated with propName
+     * @param propName the name of the property associated with the door
+     * @return Room returns the room the player has to start at after entering a door associated with propName
+     */
     public Room getPropConnectedRoom(String propName) {
 
         String[] parts = GAME_PROPS.getProperty(propName).split(",");
@@ -65,7 +87,11 @@ public class GameConfig {
         return null;
     }
 
-    // Returns treasure coin amount given
+    /** Function used to retrieve number of coins when given a raw string derived from propName elsewhere associated
+     * with a treasure chest
+     * @param coordString string that was derived from propName elsewhere associated with a treasure chest
+     * @return int returns number of coins associated with the given coordString
+     */
     public int getTreasureCoins(String coordString){
 
         String[] parts = coordString.split(",");
@@ -74,17 +100,27 @@ public class GameConfig {
 
     }
 
-    // Returns Font object, given size, font style remains same across game.
+    /** This function is used to get a font object, given size as font style remains same across game.
+     * @param fontSize size of the font
+     * @return Font returns a font object of the given fontSize
+     */
     public Font getFont(String fontSize) {
         return new Font(this.getPropString("font"), this.getPropInt(fontSize));
     }
 
-    // Returns message from the message properties
+    /** This function is used return a string given a property name
+     * @param propName name of property
+     * @return string the string associated with the propName in message props
+     */
     public String getMessageProp(String propName) {
         return MESSAGE_PROPS.getProperty(propName);
     }
 
-    // Creates and returns a list of obstacles object based on propName and using image specified
+    /** This function creates and returns a list of obstacle objects based on propName and using image specified
+     * @param propName name of the property associated with the obstacle
+     * @param image the image of the obstacle
+     * @return Obstacle[] returns a list of obstacles object based on propName and using image specified
+     */
     public Obstacle[] getObstacleList(String propName, String image){
         String zero = "0";
         String[] pointStrings;
@@ -110,7 +146,11 @@ public class GameConfig {
         return obstacleList;
     }
 
-    // Creates and returns a list of rivers based on propName.
+    /** This function creates and returns a list of river objects based on propName by getting coordinates' string,
+     * splitting them, converting them to points and turning them into river objects.
+     * @param propName name of the property associated with the rivers' coordinates
+     * @return River[] returns a list of river objects based on propName
+     */
     public River[] getRiverList(String propName){
         String zero = "0";
         String[] pointStrings;
@@ -134,7 +174,11 @@ public class GameConfig {
         return riverList;
     }
 
-    // Creates and returns a list of treasureBoxes based on propName.
+    /** This function creates and returns a list of TreasureBox objects based on propName by getting coordinates' string,
+     * splitting them, converting them to points and turning them into TreasureBox objects.
+     * @param propName name of the property associated with the TreasureBox coordinates
+     * @return TreasureBox[] returns a list of TreasureBox objects based on propName
+     */
     public TreasureBox[] getTreasureBoxes(String propName){
         String zero = "0";
         String[] pointStrings;
@@ -160,6 +204,11 @@ public class GameConfig {
         return treasureBoxes;
     }
 
+    /** This function creates and returns a list of Point objects based on propName by getting coordinates' string,
+     * splitting them, converting them to points and storing them in the list.
+     * @param propName name of the property associated with the Points' coordinates
+     * @return ArrayList<Point> returns a list of Point objects based on propName
+     */
     // Creates and returns a list of points based on propName.
     public ArrayList<Point> getPoints(String propName){
         String zero = "0";
@@ -181,8 +230,5 @@ public class GameConfig {
 
         return pointList;
     }
-
-
-
 
 }

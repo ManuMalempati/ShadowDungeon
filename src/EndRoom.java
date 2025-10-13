@@ -2,10 +2,16 @@ import bagel.Font;
 import bagel.Image;
 import bagel.Input;
 
+/** The EndRoom class is a type of Room that has special entities and contents
+ */
 public class EndRoom extends Room{
     private final Font endMsgFont;
     private final RestartArea restartArea;
 
+    /**
+     * @param game copy of game object
+     * @param label to identify the type of room
+     */
     public EndRoom(ShadowDungeon game, String label) {
 
         super(game, label);
@@ -17,7 +23,8 @@ public class EndRoom extends Room{
         super.addEntity(restartArea);
     }
 
-    // Set a function to be called, door can be initialised only after battleRoomA has been initialised.
+    /** This function is used to initialise doors since doors can be initialised once the room has been created
+     */
     public void setDoors (){
 
         // For prepRoom, the door should act as a primary room, leading back to a secondary room
@@ -26,6 +33,9 @@ public class EndRoom extends Room{
         addEntity(getPrimaryDoor());
     }
 
+    /** This function renders & updates all the entities, titles within the room
+     * @param input input object to track the input of the user
+     */
     @Override
     public void update(Input input) {
         // Draw and update doors.
