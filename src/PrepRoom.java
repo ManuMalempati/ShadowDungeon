@@ -4,6 +4,8 @@ import bagel.Input;
 import bagel.Keys;
 import bagel.util.Point;
 
+/** This class is a type of room that has special titles, restart area, one door and other functionality
+ */
 public class PrepRoom extends Room {
     private final Font titleFont;
     private final double titleXPos;
@@ -14,8 +16,11 @@ public class PrepRoom extends Room {
     private final RestartArea restartArea;
     private final GameConfig config = game.getConfig();
 
+    /**
+     * @param game a copy of the game object
+     * @param label a string to identify what type of room this is
+     */
     public PrepRoom(ShadowDungeon game, String label) {
-
         super(game, label);
 
         titleFont = game.getConfig().getFont("title.fontSize");
@@ -32,7 +37,8 @@ public class PrepRoom extends Room {
         selectXPos = (windowWidth/2) - promptFont.getWidth(game.getConfig().getMessageProp("selectMessage"))/2;
     }
 
-    // Set a function to be called, door can be initialised only after battleRoomA has been initialised.
+    /** A function to set the door which can be called to initialise the door only after prepRoom is initialised
+     */
     public void setDoors (){
 
         // The PrepRoom Door must act as both a primary and secondary door(enter into and enter out of)
@@ -46,6 +52,9 @@ public class PrepRoom extends Room {
 
     }
 
+    /** This function is used to render, update all entities, draw content and unlock door if r or m is pressed
+     * @param input input object to track the input of the user
+     */
     @Override
     public void update(Input input) {
 

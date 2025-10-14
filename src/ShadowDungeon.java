@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 
+/** The main parent class used to set up and run a shadowDungeon game instance
+ */
 public class ShadowDungeon extends AbstractGame {
     private final GameConfig config;
     private final Image background;
@@ -20,48 +22,61 @@ public class ShadowDungeon extends AbstractGame {
     private Store store;
     private boolean storeIsOpen;
 
+    /** Method used to check if the game is paused or not
+     * @return boolean returns true if the game is paused, false otherwise
+     */
     public boolean gameIsPaused() {
         return storeIsOpen;
     }
 
+    /** Method used to get a list of all the rooms in the game
+     * @return List<Room> this returns a list of all the rooms present in the game
+     */
     public List<Room> getRooms() {
         return Rooms;
     }
 
+    /** This method is used to get the config object of the game to access all the helper methods
+     * @return GameConfig returns the config object of the game to access all the helper methods
+     */
     public GameConfig getConfig(){
         return config;
     }
 
+    /** This method is used to get the player object in the game
+     * @return Player returns the player object in the game
+     */
     public Player getPlayer(){
         return player;
     }
 
+    /** This method is used to update the current room and place the player in the given position
+     * @param currentRoom the new room
+     * @param pos the point at which the player should be placed in the new room
+     */
     public void setCurrentRoom(Room currentRoom, Point pos) {
         this.currentRoom = currentRoom;
         player.setPlayerPos(pos);
     }
 
+    /** This method is used to get the current room
+     * @return Room returns the object of current room
+     */
     public Room getCurrentRoom(){
         return currentRoom;
     }
 
-    public BattleRoomA getBattleRoomA(){
-        return battleRoomA;
-    }
-
-    public BattleRoomB getBattleRoomB(){
-        return battleRoomB;
-    }
-
-    public PrepRoom getPrepRoom(){
-        return prepRoom;
-    }
-
+    /** This room is used to get the end room
+     * @return Room returns the endRoom object
+     */
     public EndRoom getEndRoom(){
         return endRoom;
     }
 
-    protected void restartGame(){
+    /** This method is used to restart the game by resetting necessary instance variables, setting up new rooms,
+     * store and resetting other states.
+     */
+    public void restartGame(){
         // New entity & rooms
         this.player= new Player(this);
         this.prepRoom = new PrepRoom(this, "prep");
@@ -93,6 +108,10 @@ public class ShadowDungeon extends AbstractGame {
         this.storeIsOpen = false;
     }
 
+    /** Used to create a game instance
+     * @param gameProps Properties object that contains data from the app.properties file
+     * @param messageProps Properties object that contains data from the message.properties file
+     */
     public ShadowDungeon(Properties gameProps, Properties messageProps) {
         super(Integer.parseInt(gameProps.getProperty("window.width")),
                 Integer.parseInt(gameProps.getProperty("window.height")),
@@ -145,7 +164,7 @@ public class ShadowDungeon extends AbstractGame {
      * @param input The current mouse/keyboard input.
      */
     @Override
-    protected void update(Input input) {
+    public void update(Input input) {
 
         // default behaviour
         if (input.wasPressed(Keys.ESCAPE)) {
@@ -181,7 +200,6 @@ public class ShadowDungeon extends AbstractGame {
         if(storeIsOpen && input.wasPressed(Keys.valueOf("SPACE"))){
             storeIsOpen = false;
         } else if (!storeIsOpen && input.wasPressed(Keys.valueOf("SPACE"))) {
-            store.setJustEntered(true);
             storeIsOpen = true;
         }
 

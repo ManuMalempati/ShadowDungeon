@@ -1,23 +1,36 @@
 import bagel.Image;
 import bagel.util.Point;
 
+/** This class is used to instantiate key objects that are entities and have special functionality
+ */
 public class Key extends Entity {
     private boolean collectedStatus;
     private final ShadowDungeon game = getGame();
 
+    /**
+     * @param entityPos position of key within the room
+     * @param game copy of game object
+     */
     public Key(Point entityPos, ShadowDungeon game){
         super(entityPos, game, new Image("./res/key.png"));
         this.collectedStatus = false;
     }
 
-    protected boolean getCollectedStatus(){
+    /** THis function is used to check whether the key has been collected or not
+     * @return returns whether the key has been collected or not
+     */
+    public boolean getCollectedStatus(){
         return this.collectedStatus;
     }
 
+    /** This function is used to set the key's collectedStatus to true
+     */
     protected void setCollectedStatus(){
         this.collectedStatus = true;
     }
 
+    /** This function renders, the key object and runs some logic when key is collected
+     */
     public void update(){
 
         // If player touches keyFob and keyFob hasn't been collected, update keyCount
