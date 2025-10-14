@@ -33,7 +33,7 @@ public class BattleRoomB extends BattleRoom {
         }
     }
 
-    /** A function to set the 2 doors which can be called to initialise them only after battleRoomB has been initialised.
+    /** A method to set the 2 doors which can be called to initialise them only after battleRoomB has been initialised.
      */
     public void setDoors(){
 
@@ -46,7 +46,7 @@ public class BattleRoomB extends BattleRoom {
 
     }
 
-    /** This function renders and updates the doors and entities in the room
+    /** This method renders and updates the doors and entities in the room
      * @param input input object to track the input of the user
      */
     @Override
@@ -58,7 +58,7 @@ public class BattleRoomB extends BattleRoom {
 
     }
 
-    /** This function spawns all the required enemies and marks them as spawned
+    /** This method spawns all the required enemies and marks them as spawned
      */
     public void spawnEnemies(){
         // Ad KeyBulletKin

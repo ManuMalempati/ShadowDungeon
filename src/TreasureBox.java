@@ -23,18 +23,31 @@ public class TreasureBox extends Entity {
         this.collectedStatus = false;
     }
 
-    protected int getCoins() {
+    /** This method returns the amount of coins held by the treasure box
+     * @return int this returns the amount of coins held by the treasure box
+     */
+    public int getCoins() {
         return coins;
     }
 
-    protected boolean getCollectedStatus() {
+    /** This method is used to check whether the treasure box has been collected or not
+     * @return boolean this returns true if treasure box is collected already
+     */
+    public boolean getCollectedStatus() {
         return collectedStatus;
     }
 
+    /** This method is used to set whether the treasure box has been collected or not
+     * @param collectedStatus whether the treasure box has been collected or not
+     */
     public void setCollectedStatus(boolean collectedStatus) {
         this.collectedStatus = collectedStatus;
     }
 
+    /** This method is used to render the treasure box in the room, handle the functionality of player
+     * collecting the treasure box with a key
+     * @param input input object to track when the player unlocks the box by pressing K
+     */
     public void update(Input input){
 
         if (game.getPlayer().touches(this) && input.wasPressed(Keys.valueOf("K")) && !this.getCollectedStatus()

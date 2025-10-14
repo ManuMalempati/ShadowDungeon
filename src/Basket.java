@@ -14,7 +14,7 @@ public class Basket extends Obstacle implements Destroyable{
         this.coins = coins;
     }
 
-    /** This function destroys the basket and adds coins upon just 1 hit
+    /** This method destroys the basket and adds coins upon just 1 hit
      * @param damageRate how much damage the entity must take upon one bullet hit (however not useful for baskets)
      */
     @Override

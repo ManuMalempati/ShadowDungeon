@@ -20,14 +20,14 @@ public class Player extends Combatant implements Shootable{
     private int firingRate;
     private final ShadowDungeon game;
 
-    /** This function is used to get the type of player (marine or robot)
+    /** This method is used to get the type of player (marine or robot)
      * @return String returns which type the player is
      */
     public String getPlayerType() {
         return playerType;
     }
 
-    /** This function is used to retrieve the damage that is dealt by player's bullet
+    /** This method is used to retrieve the damage that is dealt by player's bullet
      * @return double this returns the damage rate
      */
     public double getDamageRate() {
@@ -41,7 +41,7 @@ public class Player extends Combatant implements Shootable{
         return game.getConfig().getPropDouble("weaponStandardDamage");
     }
 
-    /** This function is used to set the type of player and the associated image
+    /** This method is used to set the type of player and the associated image
      * @param playerType the type of player (marine or robot)
      */
     public void setPlayerType(String playerType) {
@@ -56,7 +56,7 @@ public class Player extends Combatant implements Shootable{
         }
     }
 
-    /** This function is used to get the weapon level
+    /** This method is used to get the weapon level
      * @return int this returns the level of the weapon, the player currently has
      */
     public int getWeaponLevel() {
@@ -135,7 +135,7 @@ public class Player extends Combatant implements Shootable{
 
     }
 
-    /** This function is used to set the new position of the player and store the current position
+    /** This method is used to set the new position of the player and store the current position
      * @param playerPos the new position of the player to be set
      */
     public void setPlayerPos(Point playerPos) {
@@ -143,14 +143,14 @@ public class Player extends Combatant implements Shootable{
         setPos(new Point(playerPos.x, playerPos.y));
     }
 
-    /** This function is used to get the position of the player previously
+    /** This method is used to get the position of the player previously
      * @return Point this returns the previous position of player
      */
     public Point getPreviousPlayerPos(){
         return previousPlayerPos;
     }
 
-    /** This function checks for collision between the player and anything that the player cannot pass through
+    /** This method checks for collision between the player and anything that the player cannot pass through
      * @param x the x position of the player
      * @param y the y position of the player
      * @return boolean this returns whether the player is colliding with something that they cannot pass through
@@ -170,7 +170,7 @@ public class Player extends Combatant implements Shootable{
         return !game.getCurrentRoom().collidesWithObstacle(point);
     }
 
-    /** This function is used to launch a bullet from the player towards a target at a specific speed
+    /** This method is used to launch a bullet from the player towards a target at a specific speed
      * @param damageRate the damage dealt by the missile upon hitting an enemy
      * @param speed the rate at which the missile moves
      * @param target the point towards which the missile travels
@@ -184,7 +184,7 @@ public class Player extends Combatant implements Shootable{
         }
     }
 
-    /** This function renders the player on the screen and moves player according to user input
+    /** This method renders the player on the screen and moves player according to user input
      * @param input the Input to track user input
      */
     public void update(Input input) {

@@ -17,14 +17,14 @@ public class Enemy extends Combatant{
         this.damageOnContact = game.getConfig().getPropDouble("riverDamagePerFrame");
     }
 
-    /** This function tells how much damage is done to the player upon contact
+    /** This method tells how much damage is done to the player upon contact
      * @return double this returns how much damage is done to the player upon contact
      */
     public double getDamageOnContact() {
         return damageOnContact;
     }
 
-    /** This function renders, updates enemy once player doesn't touch the door anymore the first time and updates
+    /** This method renders, updates enemy once player doesn't touch the door anymore the first time and updates
      * player health if player touches this enemy.
      */
     public void update(){

@@ -11,7 +11,7 @@ public class Door extends Obstacle{
     private Door connectedRoomPlayerDoor;
     private final boolean isPrimary;
 
-    /** This function creates a new door by initialising with values from following parameters
+    /** This method creates a new door by initialising with values from following parameters
      * @param doorPos position of the door in the room
      * @param game copy of game object
      * @param connectedRoom object of room to which the door is connected to
@@ -26,62 +26,62 @@ public class Door extends Obstacle{
 
     }
 
-    /** This function is used to check if the door is primary or secondary
+    /** This method is used to check if the door is primary or secondary
      * @return boolean this returns whether this is primary or secondary door
      */
     public boolean getIsPrimary() {
         return isPrimary;
     }
 
-    /** This function is used to check if the door is being displayed as open or not
+    /** This method is used to check if the door is being displayed as open or not
      * @return boolean this returns whether the door is being displayed as open or not
      */
     public boolean getImageShownOpen(){
         return getImage() == openDoorImage;
     }
 
-    /** This function sets which door in the other room that this door is connected to
+    /** This method sets which door in the other room that this door is connected to
      * @param connectedRoomPlayerDoor the door in the other room that the player must spawn at when they touch this door
      */
     public void setConnectedRoomPlayerDoor(Door connectedRoomPlayerDoor) {
         this.connectedRoomPlayerDoor = connectedRoomPlayerDoor;
     }
 
-    /** This function returns which door in the other room that this door is connected to
+    /** This method returns which door in the other room that this door is connected to
      * @return Door This returns the door in the other room that this door is connected to
      */
     public Door getConnectedRoomPlayerDoor() {
         return connectedRoomPlayerDoor;
     }
 
-    /** This function returns which room that this door is connected to
+    /** This method returns which room that this door is connected to
      * @return Room This returns the room that this door is connected to
      */
     public Room getConnectedRoom() {
         return connectedRoom;
     }
 
-    /** This function sets the door's isOpen to true and makes it display an open door
+    /** This method sets the door's isOpen to true and makes it display an open door
      */
     public void openDoor(){
         isOpen = true;
         setImage(this.openDoorImage);
     }
 
-    /** This function sets the door's isOpen to false and makes it display a closed door
+    /** This method sets the door's isOpen to false and makes it display a closed door
      */
     public void closeDoor(){
         isOpen = false;
         setImage(this.closedDoorImage);
     }
 
-    /** This function displays the door as open but keeps the door's isOpen status same
+    /** This method displays the door as open but keeps the door's isOpen status same
      */
     public void setOpenDoorImage(){
         setImage(this.openDoorImage);
     }
 
-    /** This function updates the current room to the new room, handles room entry logic and keeps all doors unlocked
+    /** This method updates the current room to the new room, handles room entry logic and keeps all doors unlocked
      * if the next room is the end room.
      */
     public void shiftRoom(){
@@ -103,7 +103,7 @@ public class Door extends Obstacle{
         }
     }
 
-    /** This function is used to check whether player is colliding with the door when it is closed
+    /** This method is used to check whether player is colliding with the door when it is closed
      * @param player player object
      * @return boolean this returns whether player is colliding with the door or not (when it is closed)
      */
@@ -118,7 +118,7 @@ public class Door extends Obstacle{
         return false;
     }
 
-    /** This function renders the door image and shifts room if the player collides with the door when it is closed
+    /** This method renders the door image and shifts room if the player collides with the door when it is closed
      */
     @Override
     public void update(){

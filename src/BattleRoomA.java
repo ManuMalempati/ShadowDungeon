@@ -35,7 +35,7 @@ public class BattleRoomA extends BattleRoom {
 
     }
 
-    /** A function to set the 2 doors which can be called to initialise them only after battleRoomA has been initialised.
+    /** A method to set the 2 doors which can be called to initialise them only after battleRoomA has been initialised.
      */
     public void setDoors(){
 
@@ -47,7 +47,7 @@ public class BattleRoomA extends BattleRoom {
 
     }
 
-    /** This function updates & renders the doors and entities in the room
+    /** This methodupdates & renders the doors and entities in the room
      * @param input input object to track the input of the user
      */
     @Override
@@ -59,7 +59,7 @@ public class BattleRoomA extends BattleRoom {
 
     }
 
-    /** A function to spawn all the enemies in room, as specified in app.properties
+    /** A method to spawn all the enemies in room, as specified in app.properties
      */
     public void spawnEnemies(){
 

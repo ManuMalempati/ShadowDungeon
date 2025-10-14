@@ -16,20 +16,20 @@ public class Key extends Entity {
         this.collectedStatus = false;
     }
 
-    /** THis function is used to check whether the key has been collected or not
+    /** THis method is used to check whether the key has been collected or not
      * @return returns whether the key has been collected or not
      */
     public boolean getCollectedStatus(){
         return this.collectedStatus;
     }
 
-    /** This function is used to set the key's collectedStatus to true
+    /** This method is used to set the key's collectedStatus to true
      */
     protected void setCollectedStatus(){
         this.collectedStatus = true;
     }
 
-    /** This function renders, the key object and runs some logic when key is collected
+    /** This method renders, the key object and runs some logic when key is collected
      */
     public void update(){
 

@@ -37,7 +37,7 @@ public class PrepRoom extends Room {
         selectXPos = (windowWidth/2) - promptFont.getWidth(game.getConfig().getMessageProp("selectMessage"))/2;
     }
 
-    /** A function to set the door which can be called to initialise the door only after prepRoom is initialised
+    /** A method to set the door which can be called to initialise the door only after prepRoom is initialised
      */
     public void setDoors (){
 
@@ -52,7 +52,7 @@ public class PrepRoom extends Room {
 
     }
 
-    /** This function is used to render, update all entities, draw content and unlock door if r or m is pressed
+    /** This method is used to render, update all entities, draw content and unlock door if r or m is pressed
      * @param input input object to track the input of the user
      */
     @Override

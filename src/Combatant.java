@@ -6,7 +6,7 @@ import bagel.util.Point;
 public abstract class Combatant extends Entity{
     private double health;
 
-    /** 
+    /**
      * @param entityPos position of the combatant
      * @param game copy of game object
      * @param entitySprite image of combatant
@@ -17,7 +17,7 @@ public abstract class Combatant extends Entity{
         this.health = health;
     }
 
-    /** This function removes entity so that it is not rendered anymore if health falls to zero
+    /** This method removes entity so that it is not rendered anymore if health falls to zero
      * @param health health level to set
      */
     public void setHealth(double health){
@@ -30,7 +30,7 @@ public abstract class Combatant extends Entity{
         }
     }
 
-    /** This function returns the current health of entity
+    /** This method returns the current health of entity
      * @return double returns the current health of entity
      */
     public double getHealth(){

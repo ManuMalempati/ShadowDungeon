@@ -25,7 +25,8 @@ public class KeyBulletKin extends Enemy implements Destroyable{
         this.pathPoints = pathPoints;
     }
 
-    /** This function moves the key and calls the enemy's update function to make the KeyBulletKin behave like an enemy
+
+    /** This method moves the key and calls the enemy's update method to make the KeyBulletKin behave like an enemy
      * @param room the room that this KeyBulletKin resides in
      */
     public void update(Room room){
@@ -35,7 +36,7 @@ public class KeyBulletKin extends Enemy implements Destroyable{
         super.update();
     }
 
-    /** This function is used to move the KeyBulletKin towards the next target within the pathPoints according to the
+    /** This method is used to move the KeyBulletKin towards the next target within the pathPoints according to the
      * given stepSize.
      */
     private void moveKey(){
@@ -60,7 +61,7 @@ public class KeyBulletKin extends Enemy implements Destroyable{
         setPos(start.asPoint());
     }
 
-    /** This function reduces the health of the KeyBulletKin given the damageRate and spawns a key when killed (health
+    /** This method reduces the health of the KeyBulletKin given the damageRate and spawns a key when killed (health
      * goes below 0)
      * @param damageRate how much damage is the destroyable entity taking on this hit
      */

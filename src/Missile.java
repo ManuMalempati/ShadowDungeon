@@ -28,7 +28,7 @@ public class Missile extends Entity{
         this.step = target.asVector().sub(getPos().asVector()).normalised().mul(speed);
     }
 
-    /** This function moves the missile one step towards the target
+    /** This metho moves the missile one step towards the target
      */
     public void move(){
         Vector2 start = getPos().asVector();
@@ -36,7 +36,7 @@ public class Missile extends Entity{
         setPos(nextPos.asPoint());
     }
 
-    /** This function handles logic upon impact with obstacle/player/boundary, moves and renders the missile in the room
+    /** This method handles logic upon impact with obstacle/player/boundary, moves and renders the missile in the room
      */
     public void update(){
 
@@ -73,7 +73,7 @@ public class Missile extends Entity{
         super.update();
     }
 
-    /** This function destroys missile if it is colliding with any destroyable in the Room and calls uponHit function of
+    /** This method destroys missile if it is colliding with any destroyable in the Room and calls uponHit method of
      * the other destroyable object which had come in contact with the missile
      */
     public void impactOnDestroyable(){
@@ -89,13 +89,13 @@ public class Missile extends Entity{
 
     }
 
-    /** This function is used to destroy the missile
+    /** This method is used to destroy the missile
      */
     public void destroy(){
         getGame().getCurrentRoom().removeEntity(this);
     }
 
-    /** This function checks whether the given Point collides with an obstacle that is not destroyable
+    /** This method checks whether the given Point collides with an obstacle that is not destroyable
      * @param pos Point that is to be checked for collision
      * @return returns whether the given Point collides with an obstacle that is not destroyable
      */

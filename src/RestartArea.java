@@ -19,7 +19,7 @@ public class RestartArea extends Entity{
         super(position, game, image);
     }
 
-    /** This function displays the restart area and restarts game if player is in contact with the area and presses
+    /** This method displays the restart area and restarts game if player is in contact with the area and presses
      * ENTER
      * @param input input object to track the input of the user
      */

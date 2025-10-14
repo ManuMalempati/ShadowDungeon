@@ -16,7 +16,7 @@ public class Obstacle extends Entity {
         super(position, game, image);
     }
 
-    /** This function renders the obstacle on the screen
+    /** This method renders the obstacle on the screen
      */
     public void update(){
         this.getImage().draw(this.getPos().x, this.getPos().y);

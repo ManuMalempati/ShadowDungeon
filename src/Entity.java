@@ -20,42 +20,42 @@ public class Entity {
         this.image = entitySprite;
     }
 
-    /** Function that returns the current position of the entity
+    /** method that returns the current position of the entity
      * @return returns the current position of the entity
      */
     public Point getPos(){
         return this.entityPos;
     }
 
-    /** Function that sets the position of the entity
+    /** method that sets the position of the entity
      * @param entityPos the new position of the entity
      */
     public void setPos(Point entityPos) {
         this.entityPos = entityPos;
     }
 
-    /** Function that returns a copy of the game
+    /** method that returns a copy of the game
      * @return returns a copy of the game
      */
     public ShadowDungeon getGame() {
         return game;
     }
 
-    /** Function that returns the image of the entity
+    /** method that returns the image of the entity
      * @return returns the current image of the entity
      */
     public Image getImage(){
         return this.image;
     }
 
-    /** Function that sets the image of the entity
+    /** method that sets the image of the entity
      * @param entitySprite the new image of the entity
      */
     protected void setImage(Image entitySprite){
         this.image = entitySprite;
     }
 
-    /** This function is used to check if another entity touches this entity
+    /** This method is used to check if another entity touches this entity
      * @param entity the other entity
      * @return boolean returns whether the other entity touches this entity
      * @param <T> Entity the other object must be of type entity
@@ -68,7 +68,7 @@ public class Entity {
         return entityBox.intersects(thisEntityBox);
     }
 
-    /** This function is used to render/draw the entity on the screen
+    /** This method is used to render/draw the entity on the screen
      */
     public void update(){
         image.draw(this.entityPos.x, this.entityPos.y);

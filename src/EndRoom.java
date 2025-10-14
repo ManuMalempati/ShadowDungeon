@@ -23,7 +23,7 @@ public class EndRoom extends Room{
         super.addEntity(restartArea);
     }
 
-    /** This function is used to initialise doors since doors can be initialised once the room has been created
+    /** This method is used to initialise doors since doors can be initialised once the room has been created
      */
     public void setDoors (){
 
@@ -33,7 +33,7 @@ public class EndRoom extends Room{
         addEntity(getPrimaryDoor());
     }
 
-    /** This function renders & updates all the entities, titles within the room
+    /** This method renders & updates all the entities, titles within the room
      * @param input input object to track the input of the user
      */
     @Override

@@ -25,7 +25,7 @@ public class GameConfig {
 
     }
 
-    /** This function is used return an integer given a property name
+    /** This method is used return an integer given a property name
      * @param propName name of property
      * @return int the integer associated with the propName in game props
      */
@@ -33,7 +33,7 @@ public class GameConfig {
         return Integer.parseInt(GAME_PROPS.getProperty(propName));
     }
 
-    /** This function is used return a double given a property name
+    /** This method is used return a double given a property name
      * @param propName name of property
      * @return double the double associated with the propName in game props
      */
@@ -41,7 +41,7 @@ public class GameConfig {
         return Double.parseDouble(GAME_PROPS.getProperty(propName));
     }
 
-    /** This function is used return a string given a property name
+    /** This method is used return a string given a property name
      * @param propName name of property
      * @return string the string associated with the propName in game props
      */
@@ -49,7 +49,7 @@ public class GameConfig {
         return GAME_PROPS.getProperty(propName);
     }
 
-    /** This function is used to retrieve a point object (converted from a string) given a property name
+    /** This method is used to retrieve a point object (converted from a string) given a property name
      * @param propName name of property
      * @return Point returns the Point object associated with the property name
      */
@@ -58,7 +58,7 @@ public class GameConfig {
         return getCoord(GAME_PROPS.getProperty(propName));
     }
 
-    /** This function is used to convert a string to a Point object
+    /** This method is used to convert a string to a Point object
      * @param coordString string to be converted
      * @return Point returns point that is converted from string
      */
@@ -69,7 +69,7 @@ public class GameConfig {
         return new Point(Integer.parseInt(parts[0]), Integer.parseInt(parts[1]));
     }
 
-    /** Function used to retrieve which room the player has to start at after entering a door associated with propName
+    /** method used to retrieve which room the player has to start at after entering a door associated with propName
      * @param propName the name of the property associated with the door
      * @return Room returns the room the player has to start at after entering a door associated with propName
      */
@@ -87,7 +87,7 @@ public class GameConfig {
         return null;
     }
 
-    /** Function used to retrieve number of coins when given a raw string derived from propName elsewhere associated
+    /** method used to retrieve number of coins when given a raw string derived from propName elsewhere associated
      * with a treasure chest
      * @param coordString string that was derived from propName elsewhere associated with a treasure chest
      * @return int returns number of coins associated with the given coordString
@@ -100,7 +100,7 @@ public class GameConfig {
 
     }
 
-    /** This function is used to get a font object, given size as font style remains same across game.
+    /** This method is used to get a font object, given size as font style remains same across game.
      * @param fontSize size of the font
      * @return Font returns a font object of the given fontSize
      */
@@ -108,7 +108,7 @@ public class GameConfig {
         return new Font(this.getPropString("font"), this.getPropInt(fontSize));
     }
 
-    /** This function is used return a string given a property name
+    /** This method is used return a string given a property name
      * @param propName name of property
      * @return string the string associated with the propName in message props
      */
@@ -116,7 +116,7 @@ public class GameConfig {
         return MESSAGE_PROPS.getProperty(propName);
     }
 
-    /** This function creates and returns a list of obstacle objects based on propName and using image specified
+    /** This method creates and returns a list of obstacle objects based on propName and using image specified
      * @param propName name of the property associated with the obstacle
      * @param image the image of the obstacle
      * @return Obstacle[] returns a list of obstacles object based on propName and using image specified
@@ -146,7 +146,7 @@ public class GameConfig {
         return obstacleList;
     }
 
-    /** This function creates and returns a list of river objects based on propName by getting coordinates' string,
+    /** This method creates and returns a list of river objects based on propName by getting coordinates' string,
      * splitting them, converting them to points and turning them into river objects.
      * @param propName name of the property associated with the rivers' coordinates
      * @return River[] returns a list of river objects based on propName
@@ -174,7 +174,7 @@ public class GameConfig {
         return riverList;
     }
 
-    /** This function creates and returns a list of TreasureBox objects based on propName by getting coordinates' string,
+    /** This method creates and returns a list of TreasureBox objects based on propName by getting coordinates' string,
      * splitting them, converting them to points and turning them into TreasureBox objects.
      * @param propName name of the property associated with the TreasureBox coordinates
      * @return TreasureBox[] returns a list of TreasureBox objects based on propName
@@ -204,7 +204,7 @@ public class GameConfig {
         return treasureBoxes;
     }
 
-    /** This function creates and returns a list of Point objects based on propName by getting coordinates' string,
+    /** This method creates and returns a list of Point objects based on propName by getting coordinates' string,
      * splitting them, converting them to points and storing them in the list.
      * @param propName name of the property associated with the Points' coordinates
      * @return ArrayList<Point> returns a list of Point objects based on propName

@@ -16,7 +16,7 @@ public class River extends Entity {
         super(position, game, image);
     }
 
-    /** This function is used to render object on the screen and reduce health of player in case of contact
+    /** This method is used to render object on the screen and reduce health of player in case of contact
      */
     public void update(){
 
