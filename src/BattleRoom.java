@@ -3,7 +3,7 @@
 public abstract class BattleRoom extends Room {
     private boolean spawnedEnemies = false;
 
-    /**
+    /** This function is used to help instantiate a specific battle room
      * @param game a copy of game object
      * @param label to help identify which battleRoom (A or B)
      */

@@ -6,7 +6,7 @@ import bagel.util.Point;
 public abstract class Combatant extends Entity{
     private double health;
 
-    /**
+    /** This function is used to help instantiate a combatant which has health
      * @param entityPos position of the combatant
      * @param game copy of game object
      * @param entitySprite image of combatant

@@ -8,7 +8,7 @@ public class EndRoom extends Room{
     private final Font endMsgFont;
     private final RestartArea restartArea;
 
-    /**
+    /** This method is used to instantiate an EndRoom with required entities and messages
      * @param game copy of game object
      * @param label to identify the type of room
      */

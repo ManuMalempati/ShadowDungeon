@@ -1,12 +1,12 @@
 import bagel.Image;
 import bagel.util.Point;
 
-/** This class is used to instantiate Basket objects in the game that are obstacles and can be destroyed
+/** A basket is an obstacle that can be destroyed
  */
 public class Basket extends Obstacle implements Destroyable{
     private final int coins;
 
-    /**
+    /** This function is used to instantiate Basket objects in the game that are obstacles and can be destroyed
      * @param coins third parameter of Basket, every baskets holds certain amount of coins defined in app.properties
      */
     public Basket(Point position, ShadowDungeon game, int coins) {

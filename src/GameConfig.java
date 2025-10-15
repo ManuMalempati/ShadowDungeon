@@ -12,7 +12,7 @@ public class GameConfig {
     private final Properties MESSAGE_PROPS;
     private final ShadowDungeon game;
 
-    /**
+    /** This method is used to instantiate a GameConfig object, providing helper methods that can be used
      * @param gameProps game properties
      * @param messageProps message properties
      * @param game copy of game

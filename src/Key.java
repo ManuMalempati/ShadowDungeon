@@ -7,7 +7,7 @@ public class Key extends Entity {
     private boolean collectedStatus;
     private final ShadowDungeon game = getGame();
 
-    /**
+    /** This method is used to instantiate a Key entity that can be collected
      * @param entityPos position of key within the room
      * @param game copy of game object
      */

@@ -7,7 +7,7 @@ public class Obstacle extends Entity {
 
     private final ShadowDungeon game = this.getGame();
 
-    /**
+    /** This method can be used to instantiate an obstacle given the position, image and game copy
      * @param position the position of the obstacle
      * @param image the image of the obstacle
      * @param game a copy of the game object

@@ -9,7 +9,7 @@ public class Entity {
     private final ShadowDungeon game;
     private Image image;
 
-    /**
+    /** This method is used help instantiate an entity with a specified position, game copy and image
      * @param entityPos position of the entity
      * @param game copy of game object
      * @param entitySprite image of entity

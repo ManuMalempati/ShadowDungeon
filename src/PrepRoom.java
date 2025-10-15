@@ -16,7 +16,7 @@ public class PrepRoom extends Room {
     private final RestartArea restartArea;
     private final GameConfig config = game.getConfig();
 
-    /**
+    /** This method is used to instantiate a prep room with required entities and properties given
      * @param game a copy of the game object
      * @param label a string to identify what type of room this is
      */

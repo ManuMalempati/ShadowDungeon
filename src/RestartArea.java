@@ -10,7 +10,7 @@ public class RestartArea extends Entity{
     private final ShadowDungeon game = this.getGame();
     private final Player player = game.getPlayer();
 
-    /**
+    /** This method is used to instantiate the Restart Area using the given position, image and game copy
      * @param position the point at which the restart area is located within the room
      * @param image image of restart area
      * @param game copy of game object

@@ -92,7 +92,7 @@ public abstract class Room {
 
     }
 
-    /**
+    /** This method is used to help instantiate a Room with specified properties
      * @param game copy of the game object
      * @param label a string to identify which type of room this is (e.g. battleRoom A or prepRoom)
      */

@@ -7,7 +7,7 @@ public class River extends Entity {
     private final ShadowDungeon game = this.getGame();
     private final Player player = game.getPlayer();
 
-    /**
+    /** This method is used to instantiate a River at a given position
      * @param position location of the river within the room
      * @param image image of the river
      * @param game copy of the game object

@@ -12,7 +12,7 @@ public class KeyBulletKin extends Enemy implements Destroyable{
     private final ShadowDungeon game = getGame();
     private int currentTarget = 1; // Which point to go to next
 
-    /**
+    /** This method is used to instantiate a KeyBulletKin given properties, behaving like ane enemy that can be destroyed
      * @param game copy of game
      * @param entitySprite image of KeyBulletKin
      * @param speed rate at which the KeyBulletKin moves

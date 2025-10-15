@@ -8,7 +8,7 @@ import java.util.Arrays;
  */
 public class BattleRoomA extends BattleRoom {
 
-    /**
+    /** This function is used to instantiate the first battle room with all entities
      * @param game a copy of game object
      * @param label identifier for type of BattleRoom
      */

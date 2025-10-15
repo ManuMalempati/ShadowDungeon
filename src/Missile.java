@@ -10,7 +10,7 @@ public class Missile extends Entity{
     private String missileType;
     private final Vector2 step;
 
-    /**
+    /** This method can be used to instantiate a missile given properties
      * @param entityPos current position of the missile
      * @param game copy of game object
      * @param speed the speed at which the missile moves towards the target

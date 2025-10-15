@@ -10,8 +10,8 @@ public class Store extends Entity{
     private final int healthPurchase;
     private final int weaponPurchase;
 
-    /** This class is used to instantiate Store object which is an Entity displayed on the screen to help buy upgrades and
-     * health
+    /** This method is used to instantiate Store object which is an Entity displayed on the screen to help buy upgrades
+     * and health
      * @param entityPos the position of the store to be displayed
      * @param game copy of game object
      * @param entitySprite image of the store to prompt user

@@ -6,7 +6,7 @@ import bagel.util.Point;
 public class Enemy extends Combatant{
     private final double damageOnContact;
 
-    /**
+    /** This method is used to instantiate an Enemy with the required properties
      * @param entityPos position of the enemy (initial position for KeyBulletKin)
      * @param game copy of game object
      * @param entitySprite image of enemy to be displayed

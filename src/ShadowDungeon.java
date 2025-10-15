@@ -108,7 +108,7 @@ public class ShadowDungeon extends AbstractGame {
         this.storeIsOpen = false;
     }
 
-    /** Used to create a game instance
+    /** Used to create a game instance with given properties
      * @param gameProps Properties object that contains data from the app.properties file
      * @param messageProps Properties object that contains data from the message.properties file
      */
